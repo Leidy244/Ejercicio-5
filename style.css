@@ -1,0 +1,219 @@
+/* === Estilos base === */
+body {
+  font-family: "Poppins", sans-serif;
+  background: #f8f9ff;
+  color: #222;
+  display: flex;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.testimonios {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  width: 100%;
+  max-width: 1100px;
+}
+
+/* Fila superior */
+.fila-superior {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+/* Tarjetas */
+.tarjeta {
+  background: #fff;
+  border-radius: 16px;
+  padding: 1.8rem;
+  border: 1px solid #e0e0e0;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.tarjeta:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+/* Tarjeta 1 */
+.t1 {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.t1 .foto {
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.t1 .burbuja {
+  background: #fff;
+  border: 1px solid #ddd;
+  padding: 1rem;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  position: relative;
+  flex: 1;
+}
+
+.t1 .burbuja::before {
+  content: "";
+  position: absolute;
+  left: -10px;
+  top: 30px;
+  border: 10px solid transparent;
+  border-right: 10px solid #fff;
+}
+
+/*  Tarjeta 2 */
+.t2 {
+  border: 2px solid #dfe5ff;
+}
+
+.t2 .texto {
+  font-size: 0.95rem;
+  color: #444;
+  margin-bottom: 1.2rem;
+}
+
+.t2 .perfil {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.t2 .perfil img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.t2 h4 {
+  font-size: 1rem;
+  margin: 0;
+}
+
+.t2 p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #777;
+}
+
+/*  Tarjeta 3 */
+.t3 {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  background: #1a1a1a;
+  color: #fff;
+  border: none;
+}
+
+.t3 .foto-grande {
+  width: 130px;
+  height: 130px;
+  border-radius: 14px;
+  object-fit: cover;
+}
+
+.t3 .contenido {
+  flex: 1;
+}
+
+.t3 .cargo {
+  font-size: 0.9rem;
+  color: #cccccc;
+  margin-top: -4px;
+  margin-bottom: 0.7rem;
+}
+
+/* Tarjeta 4 (carrusel)  */
+.t4 {
+  text-align: center;
+  background: #dde7ff;
+  border: none;
+  padding: 2rem;
+  border-radius: 16px;
+  position: relative;
+}
+
+/* Ocultar radio buttons */
+input[type="radio"] {
+  display: none;
+}
+
+/* Carrusel */
+.contenedor-carrusel {
+  width: 90px;
+  height: 90px;
+  margin: 1rem auto;
+  position: relative;
+}
+
+.carrusel img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.15);
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+#img1:checked ~ .contenedor-carrusel .carrusel img:nth-child(1),
+#img2:checked ~ .contenedor-carrusel .carrusel img:nth-child(2) {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.navegacion {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 1rem;
+}
+
+.navegacion label {
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #333;
+  transition: color 0.3s;
+}
+
+.navegacion label:hover {
+  color: #0077ff;
+}
+
+.nombre {
+  font-weight: 600;
+  color: #333;
+  margin-top: 1rem;
+}
+
+/* === Responsive === */
+@media (max-width: 900px) {
+  .fila-superior {
+    grid-template-columns: 1fr;
+  }
+
+  .t3 {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .t3 .foto-grande {
+    width: 100px;
+    height: 100px;
+  }
+}
